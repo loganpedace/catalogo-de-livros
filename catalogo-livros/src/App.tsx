@@ -1,21 +1,21 @@
 import { useState, useEffect } from 'react'
-import type { Livros } from './types/types'
+import type { Livro, NovoLivro } from './types/types'
 import axios from 'axios'
 import BookForm from './components/BookForm'
 import BookList from './components/BookList'
 import { AppContainer, Title, Subtitle } from './styles/AppStyles'
 
 // URL base da API CrudCurd
-const API_URL = "https://crudcrud.com/api/9700a8dda2924b388657c3ac586fd76b/livros"
+const API_URL = "https://crudcrud.com/api/a4e7a89581494381b25c8567bf894576/livro"
 
 // Componente principal da aplicação
 function App() {
   // Estado que armazena a lista de livros
-  const [books, setBooks] = useState<Livros[]>([])
+  const [books, setBooks] = useState<Livro[]>([])
   // Busca todos os livros da API ao iniciar a aplicação
   const fetchBooks = async () => {
     try {
-      const response = await axios.get<Livros[]>(API_URL)
+      const response = await axios.get<Livro[]>(API_URL)
       setBooks(response.data)
     } catch (error) {
       console.error("Erro ao buscar os livros:", error)
@@ -27,13 +27,12 @@ function App() {
     fetchBooks()
   }, [])
 
-
   // Função para adicionar um novo livro
-  const addBook = async (book: Omit<Livros, "_id">) => {
+  const addBook = async (book: NovoLivro) => {
     // adiciona o livro na API e depois atualiza a lista
     try {
       // Metódo POST via Axios
-      const response = await axios.post<Livros>(API_URL, book)
+      const response = await axios.post<Livro>(API_URL, book)
       setBooks([...books, response.data])
     } catch (error) {
       console.error("Erro ao adicionar o livro:", error)

@@ -1,10 +1,10 @@
-import type { Livros } from "../types/types.ts";
+import type { Livro } from "../types/types.ts";
 import BookItem from "./BookItem";
 import { List } from "../styles/BookListStyles";
 
 // Props do componente BookList
 interface BookListProps {
-    books: Livros[]
+    books: Livro[]
     onRemove: (id: string) => void
     onUpdateStatus: (id: string, status: "Lido" | "Não lido" | 'Quero ler') => void
 }

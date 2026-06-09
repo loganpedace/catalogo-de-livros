@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import type { Livros } from "../types/types.ts";
+import type { NovoLivro } from "../types/types.ts";
 import { Form, Input, Select, Button} from '../styles/BookFormStyles'
 
 // Tipagem para a função que será chamada quando o formulário for enviado
 interface BookFormProps {
-    onAdd: (book: Omit<Livros, "_id">) => void
+    onAdd: (book: NovoLivro) => void
 }
 
 // Componente funcional para o formulário de livros
@@ -17,6 +17,7 @@ function BookForm({ onAdd }: BookFormProps) {
     // Função para manipular o envio do formulário
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault()
+        if (!title.trim() || !author.trim()) return
         onAdd({ title, author, status })
         setTitle('')
         setAuthor('')
